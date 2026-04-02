@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIAX Network - 인증 신청</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: linear-gradient(180deg, #0f1128 0%, #0a0a0f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, transparent 60%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            font-size: 13px;
+            color: #60a5fa;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #9ca3af;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #3b82f6;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .section-desc {
+            font-size: 24px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #d1d5db;
+            margin-bottom: 8px;
+        }
+
+        .form-group label .required {
+            color: #ef4444;
+            margin-left: 2px;
+        }
+
+        .form-group label .hint {
+            font-weight: 400;
+            color: #6b7280;
+            font-size: 12px;
+            margin-left: 6px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="url"],
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: #12121a;
+            border: 1px solid #2a2a3a;
+            border-radius: 10px;
+            color: #e0e0e0;
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #4b5563;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-upload {
+            position: relative;
+            width: 100%;
+            padding: 32px 16px;
+            background: #12121a;
+            border: 2px dashed #2a2a3a;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .file-upload:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .file-upload.has-file {
+            border-color: #22c55e;
+            border-style: solid;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .file-upload-text {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .file-upload-text strong {
+            color: #3b82f6;
+        }
+
+        .file-upload-hint {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .file-preview {
+            margin-top: 12px;
+            display: none;
+        }
+
+        .file-preview img {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 8px;
+            border: 1px solid #2a2a3a;
+        }
+
+        .file-preview .file-name {
+            font-size: 13px;
+            color: #22c55e;
+            margin-top: 6px;
+        }
+
+        .email-verify-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .email-verify-row input {
+            flex: 1;
+        }
+
+        .btn-verify {
+            padding: 14px 20px;
+            background: #1e293b;
+            border: 1px solid #2a2a3a;
+            border-radius: 10px;
+            color: #d1d5db;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .btn-verify:hover {
+            background: #293548;
+            border-color: #3b82f6;
+        }
+
+        .btn-verify:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-verify.sent {
+            border-color: #22c55e;
+            color: #22c55e;
+        }
+
+        .verify-code-group {
+            margin-top: 12px;
+            display: none;
+        }
+
+        .verify-code-group.show {
+            display: block;
+        }
+
+        .verify-code-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .verify-code-row input {
+            flex: 1;
+            text-align: center;
+            letter-spacing: 8px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .btn-confirm {
+            padding: 14px 20px;
+            background: #1e293b;
+            border: 1px solid #2a2a3a;
+            border-radius: 10px;
+            color: #d1d5db;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .btn-confirm:hover {
+            background: #293548;
+            border-color: #3b82f6;
+        }
+
+        .verify-status {
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .verify-status.success {
+            color: #22c55e;
+            display: block;
+        }
+
+        .verify-status.error {
+            color: #ef4444;
+            display: block;
+        }
+
+        .verify-status.info {
+            color: #60a5fa;
+            display: block;
+        }
+
+        .divider {
+            height: 1px;
+            background: #1a1a2a;
+            margin: 36px 0;
+        }
+
+        .notice {
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 32px;
+        }
+
+        .notice p {
+            font-size: 13px;
+            color: #9ca3af;
+            line-height: 1.7;
+        }
+
+        .notice p strong {
+            color: #d1d5db;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #1a1a2a;
+        }
+
+        .footer p {
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+        .rules {
+            margin: 40px 0;
+            padding: 24px;
+            background: #0f0f18;
+            border: 1px solid #1a1a2a;
+            border-radius: 12px;
+        }
+
+        .rules h3 {
+            font-size: 16px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .rules ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rules li {
+            font-size: 14px;
+            color: #9ca3af;
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .rules li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2a2a3a;
+        }
+
+        .rules li.do::before {
+            background: #22c55e;
+        }
+
+        .rules li.dont::before {
+            background: #ef4444;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            border: 1px solid #2a2a3a;
+            border-radius: 10px;
+            padding: 14px 24px;
+            color: #e0e0e0;
+            font-size: 14px;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            border-color: #22c55e;
+        }
+
+        .toast.error {
+            border-color: #ef4444;
+        }
+
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .success-screen .check-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(34, 197, 94, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 40px;
+        }
+
+        .success-screen h2 {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .success-screen p {
+            color: #9ca3af;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            .stats {
+                gap: 24px;
+            }
+            .email-verify-row,
+            .verify-code-row {
+                flex-direction: column;
+            }
+            .btn-verify, .btn-confirm {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="badge">INVITATION ONLY</div>
+                <h1><span>AI/AX</span> Network</h1>
+                <p>매번 타사 정보 검색해서 자료 만들기 지치셨죠?<br>가공된 기사 말고, 진짜 현장 이야기를 나눌 수 있는 <br> AI/AX 실무자들의 폐쇄형 네트워크에서 함께 공유하고 성장해요!</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">100</div>
+                        <div class="stat-label">멤버 상한</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">명함+LinkedIn</div>
+                        <div class="stat-label">이중 인증</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">비공개</div>
+                        <div class="stat-label">완전 클로즈드</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="rules" style="margin-bottom: 16px;">
+                <h3>왜 이 커뮤니티가 필요한가</h3>
+                <ul>
+                    <li class="do" style="color:#d1d5db;">AI 도입 보고서, 매번 처음부터 만들고 계시지 않나요?</li>
+                    <li class="do" style="color:#d1d5db;">AI 보안 정책, 우리 회사만 고민하는 게 아닙니다</li>
+                    <li class="do" style="color:#d1d5db;">조직 변화관리, 임원 설득 — 다른 회사는 어떻게 했을까?</li>
+                    <li class="do" style="color:#d1d5db;">포장된 기사와 컨퍼런스에서는 진짜 정보를 얻기 어렵습니다</li>
+                </ul>
+                <p style="font-size:14px; color:#9ca3af; margin-top:16px; line-height:1.7; padding-left:24px;">
+                    AIAX Network는 각 사 AI/AX 담당자들이 <strong style="color:#fff;">실제 현장의 경험</strong>을 솔직하게 공유하고,
+                    함께 성장하기 위한 폐쇄형 커뮤니티입니다.<br>
+                    AI 도입 전략, 보안 정책, 조직관리, 변화관리 등 실무에서 부딪히는 진짜 이야기를 나눕니다.
+                </p>
+            </div>
+
+            <div class="rules">
+                <h3>운영 원칙</h3>
+                <ul>
+                    <li class="do"><strong style="color:#d1d5db;">함께 기여하는 커뮤니티</strong> — 정보만 가져가는 것은 허용되지 않습니다. 받은 만큼 나눠주세요.</li>
+                    <li class="do"><strong style="color:#d1d5db;">경쟁이 아닌 공유</strong> — 각 회사를 비교하거나 비난하는 행위는 절대 금지합니다. 우리는 경쟁자가 아니라 같은 고민을 가진 동료입니다.</li>
+                    <li class="do"><strong style="color:#d1d5db;">본인 회사 비밀유지 서약 범위 내에서</strong> 공유해주세요. 공유 내용에 대한 책임은 본인에게 있습니다.</li>
+                    <li class="dont"><strong style="color:#d1d5db;">외부 사용 시 반드시 허락</strong> — 커뮤니티 내 정보를 외부에서 사용할 때는 반드시 공유자의 사전 동의를 받아야 합니다. 무단 사용 적발 시 경고 조치됩니다.</li>
+                    <li class="dont"><strong style="color:#d1d5db;">캡처 및 외부 유출 금지</strong> — 적발 시 즉시 퇴장, 재가입 불가</li>
+                    <li class="dont"><strong style="color:#d1d5db;">홍보/영업 목적 활동 금지</strong></li>
+                    <li class="dont"><strong style="color:#d1d5db;">기여도 미달 시 퇴장</strong> — 운영진 판단 하에 기여도가 지속적으로 낮을 경우, 경고 후 퇴장 조치될 수 있습니다.</li>
+                </ul>
+            </div>
+
+            <div class="section-title">Verification</div>
+            <div class="section-desc">인증 신청서</div>
+
+            <form id="verifyForm" onsubmit="return false;">
+                <!-- 회사 -->
+                <div class="form-group">
+                    <label>회사명 <span class="required">*</span></label>
+                    <input type="text" id="company" placeholder="예: 삼성전자, 네이버, 토스 등" required>
+                </div>
+
+                <!-- 닉네임 -->
+                <div class="form-group">
+                    <label>사용할 닉네임 <span class="required">*</span> <span class="hint">커뮤니티에서 사용할 이름</span></label>
+                    <input type="text" id="nickname" placeholder="예: 무니" required>
+                </div>
+
+                <!-- 직책/역할 -->
+                <div class="form-group">
+                    <label>직책 / 역할 <span class="required">*</span></label>
+                    <input type="text" id="role" placeholder="예: AI기술팀 파트장, AX추진실 매니저" required>
+                </div>
+
+                <!-- 기여 내용 -->
+                <div class="form-group">
+                    <label>기여할 수 있는 내용 <span class="required">*</span> <span class="hint">어떤 경험/인사이트를 나눌 수 있나요?</span></label>
+                    <textarea id="contribution" placeholder="예: 사내 AI 플랫폼 운영 경험, LLM 보안 적용 사례, AI 거버넌스 구축 경험 등" required></textarea>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- 명함 -->
+                <div class="form-group">
+                    <label>명함 사진 <span class="required">*</span></label>
+                    <div class="file-upload" id="fileUploadArea">
+                        <input type="file" id="businessCard" accept="image/*" required>
+                        <div class="file-upload-icon">📇</div>
+                        <div class="file-upload-text"><strong>클릭</strong>하거나 파일을 드래그하세요</div>
+                        <div class="file-upload-hint">JPG, PNG, HEIC (최대 10MB)</div>
+                        <div class="file-preview" id="filePreview">
+                            <img id="previewImg" src="" alt="명함 미리보기">
+                            <div class="file-name" id="fileName"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 링크드인 -->
+                <div class="form-group">
+                    <label>LinkedIn 프로필 URL <span class="required">*</span></label>
+                    <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile" required>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- 회사 이메일 인증 -->
+                <div class="form-group">
+                    <label>회사 이메일 <span class="required">*</span> <span class="hint">인증 코드가 발송됩니다</span></label>
+                    <div class="email-verify-row">
+                        <input type="email" id="companyEmail" placeholder="name@company.com" required>
+                        <button type="button" class="btn-verify" id="btnSendCode" onclick="sendVerificationCode()">인증코드 발송</button>
+                    </div>
+                    <div class="verify-status" id="emailStatus"></div>
+                </div>
+
+                <div class="verify-code-group" id="codeGroup">
+                    <label style="display:block; font-size:14px; font-weight:500; color:#d1d5db; margin-bottom:8px;">인증 코드 입력</label>
+                    <div class="verify-code-row">
+                        <input type="text" id="verifyCode" placeholder="0000" maxlength="4" style="width:100%; padding:14px 16px; background:#12121a; border:1px solid #2a2a3a; border-radius:10px; color:#e0e0e0; font-size:20px; text-align:center; letter-spacing:8px; font-weight:600; outline:none;">
+                        <button type="button" class="btn-confirm" onclick="confirmCode()">확인</button>
+                    </div>
+                    <div class="verify-status" id="codeStatus"></div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="notice">
+                    <p>
+                        <strong>안내사항</strong><br>
+                        제출된 정보는 인증 목적으로만 사용되며, 운영진 외 열람되지 않습니다.<br>
+                        인증 검토는 <strong>48시간 이내</strong> 완료됩니다.<br>
+                        승인 시 <strong>회사 이메일로 카톡방 초대 링크와 입장 코드</strong>를 보내드립니다.
+                    </p>
+                </div>
+
+                <button type="button" class="btn-submit" id="btnSubmit" onclick="submitForm()">인증 신청하기</button>
+            </form>
+        </div>
+
+        <div class="success-screen" id="successScreen">
+            <div class="check-icon">✓</div>
+            <h2>신청이 완료되었습니다</h2>
+            <p>
+                운영진이 제출하신 정보를 검토 중입니다.<br>
+                48시간 이내에 <strong style="color:#fff;">회사 이메일</strong>로<br>
+                카톡방 초대 링크와 입장 코드를 보내드리겠습니다.<br><br>
+                함께 성장하는 AI/AX 네트워크에서 뵙겠습니다.
+            </p>
+        </div>
+
+        <footer class="footer">
+            <p>AIAX Network &copy; 2026. 신뢰 기반 AI/AX 담당자 커뮤니티.</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvoXGMmjQTVNYHar7oB0Q3FrHLmZ1n42VaNb0dsp1wCDJvm5LN5qANauv-OXyAUIJSPw/exec';
+
+        let emailVerified = false;
+        let businessCardBase64 = '';
+
+        // Apps Script에 JSON POST 요청
+        async function callAPI(data) {
+            const response = await fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify(data)
+            });
+            return await response.json();
+        }
+
+        // 명함 파일 업로드 미리보기 + base64 변환
+        document.getElementById('businessCard').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('파일 크기는 10MB 이하여야 합니다.', 'error');
+                e.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                businessCardBase64 = ev.target.result;
+                document.getElementById('previewImg').src = ev.target.result;
+                document.getElementById('fileName').textContent = file.name;
+                document.getElementById('filePreview').style.display = 'block';
+                document.getElementById('fileUploadArea').classList.add('has-file');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // 이메일 인증 코드 발송 — Apps Script로 실제 이메일 발송
+        async function sendVerificationCode() {
+            const email = document.getElementById('companyEmail').value.trim();
+            const btn = document.getElementById('btnSendCode');
+            const status = document.getElementById('emailStatus');
+
+            if (!email) {
+                showToast('회사 이메일을 입력해주세요.', 'error');
+                return;
+            }
+
+            // 무료 이메일 도메인 차단 (프론트에서도 1차 필터)
+            const freeDomains = ['gmail.com', 'naver.com', 'daum.net', 'hanmail.net', 'yahoo.com', 'hotmail.com', 'outlook.com', 'kakao.com', 'nate.com', 'icloud.com'];
+            const domain = email.split('@')[1]?.toLowerCase();
+            if (freeDomains.includes(domain)) {
+                showToast('회사 이메일만 사용 가능합니다. (Gmail, Naver 등 불가)', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '발송 중...';
+
+            try {
+                const result = await callAPI({ action: 'sendCode', email: email });
+
+                if (result.status === 'success') {
+                    btn.textContent = '발송 완료';
+                    btn.classList.add('sent');
+                    document.getElementById('codeGroup').classList.add('show');
+                    status.textContent = '인증 코드가 발송되었습니다. 메일함을 확인해주세요.';
+                    status.className = 'verify-status info';
+                    showToast('인증 코드가 이메일로 발송되었습니다!', 'success');
+
+                    // 60초 후 재발송 가능
+                    let countdown = 60;
+                    const timer = setInterval(() => {
+                        countdown--;
+                        btn.textContent = countdown + '초 후 재발송';
+                        if (countdown <= 0) {
+                            clearInterval(timer);
+                            btn.textContent = '재발송';
+                            btn.disabled = false;
+                            btn.classList.remove('sent');
+                        }
+                    }, 1000);
+                } else {
+                    btn.textContent = '인증코드 발송';
+                    btn.disabled = false;
+                    status.textContent = result.message;
+                    status.className = 'verify-status error';
+                    showToast(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('발송 오류:', error);
+                btn.textContent = '인증코드 발송';
+                btn.disabled = false;
+                showToast('발송 중 오류가 발생했습니다. 다시 시도해주세요.', 'error');
+            }
+        }
+
+        // 인증 코드 확인 — Apps Script에서 검증
+        async function confirmCode() {
+            const email = document.getElementById('companyEmail').value.trim();
+            const code = document.getElementById('verifyCode').value.trim();
+            const status = document.getElementById('codeStatus');
+            const btn = document.querySelector('.btn-confirm');
+
+            if (!code) {
+                showToast('인증 코드를 입력해주세요.', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '확인 중...';
+
+            try {
+                const result = await callAPI({ action: 'verifyCode', email: email, code: code });
+
+                if (result.status === 'success') {
+                    emailVerified = true;
+                    status.textContent = '이메일 인증이 완료되었습니다.';
+                    status.className = 'verify-status success';
+                    document.getElementById('verifyCode').disabled = true;
+                    btn.textContent = '인증 완료';
+                    btn.style.borderColor = '#22c55e';
+                    btn.style.color = '#22c55e';
+                    showToast('이메일 인증 완료!', 'success');
+                } else {
+                    status.textContent = result.message;
+                    status.className = 'verify-status error';
+                    btn.disabled = false;
+                    btn.textContent = '확인';
+                    showToast(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('인증 오류:', error);
+                btn.disabled = false;
+                btn.textContent = '확인';
+                showToast('인증 확인 중 오류가 발생했습니다.', 'error');
+            }
+        }
+
+        // 폼 제출 — Google Sheets로 전송
+        async function submitForm() {
+            const company = document.getElementById('company').value.trim();
+            const nickname = document.getElementById('nickname').value.trim();
+            const role = document.getElementById('role').value.trim();
+            const contribution = document.getElementById('contribution').value.trim();
+            const businessCard = document.getElementById('businessCard').files[0];
+            const linkedin = document.getElementById('linkedin').value.trim();
+            const email = document.getElementById('companyEmail').value.trim();
+
+            if (!company || !nickname || !role || !contribution || !businessCard || !linkedin || !email) {
+                showToast('모든 필수 항목을 입력해주세요.', 'error');
+                return;
+            }
+
+            if (!linkedin.includes('linkedin.com')) {
+                showToast('올바른 LinkedIn URL을 입력해주세요.', 'error');
+                return;
+            }
+
+            if (!emailVerified) {
+                showToast('회사 이메일 인증을 완료해주세요.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('btnSubmit');
+            btn.disabled = true;
+            btn.textContent = '제출 중...';
+
+            const formData = {
+                action: 'submit',
+                company,
+                nickname,
+                role,
+                contribution,
+                businessCardBase64: businessCardBase64,
+                businessCardName: businessCard.name,
+                linkedin,
+                email
+            };
+
+            try {
+                const result = await callAPI(formData);
+
+                document.querySelector('.container').style.display = 'none';
+                document.getElementById('successScreen').style.display = 'block';
+                showToast('인증 신청이 완료되었습니다!', 'success');
+
+            } catch (error) {
+                console.error('제출 오류:', error);
+                showToast('제출 중 오류가 발생했습니다. 다시 시도해주세요.', 'error');
+                btn.disabled = false;
+                btn.textContent = '인증 신청하기';
+            }
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show ' + type;
+            setTimeout(() => {
+                toast.className = 'toast';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
