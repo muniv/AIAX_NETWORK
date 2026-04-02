@@ -516,11 +516,100 @@
         }
 
         @media (max-width: 480px) {
+            .hero {
+                padding: 48px 16px 28px;
+            }
             .hero h1 {
-                font-size: 28px;
+                font-size: 24px;
+                margin-bottom: 12px;
+            }
+            .hero p {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+            .badge {
+                font-size: 11px;
+                padding: 4px 12px;
+                margin-bottom: 16px;
             }
             .stats {
-                gap: 24px;
+                gap: 20px;
+                margin-top: 24px;
+            }
+            .stat-number {
+                font-size: 20px;
+            }
+            .stat-label {
+                font-size: 11px;
+            }
+            .container {
+                padding: 24px 16px 60px;
+            }
+            .section-title {
+                font-size: 12px;
+            }
+            .section-desc {
+                font-size: 19px;
+                margin-bottom: 24px;
+            }
+            .rules {
+                margin: 24px 0;
+                padding: 16px;
+            }
+            .rules h3 {
+                font-size: 14px;
+                margin-bottom: 12px;
+            }
+            .rules li {
+                font-size: 12px;
+                padding: 6px 0;
+                padding-left: 20px;
+                line-height: 1.5;
+            }
+            .rules li::before {
+                top: 12px;
+                width: 6px;
+                height: 6px;
+            }
+            .rules p {
+                font-size: 12px !important;
+                padding-left: 20px !important;
+            }
+            .form-group label {
+                font-size: 13px;
+            }
+            .form-group label .hint {
+                font-size: 11px;
+            }
+            .form-group input[type="text"],
+            .form-group input[type="email"],
+            .form-group input[type="url"],
+            .form-group textarea {
+                font-size: 13px;
+                padding: 12px 14px;
+            }
+            .form-group textarea {
+                min-height: 80px;
+            }
+            .file-upload {
+                padding: 24px 12px;
+            }
+            .file-upload-icon {
+                font-size: 24px;
+            }
+            .file-upload-text {
+                font-size: 12px;
+            }
+            .file-upload-hint {
+                font-size: 11px;
+            }
+            .btn-verify, .btn-confirm {
+                font-size: 13px;
+                padding: 12px 16px;
+            }
+            .verify-code-row input {
+                font-size: 18px;
+                letter-spacing: 6px;
             }
             .email-verify-row,
             .verify-code-row {
@@ -529,6 +618,34 @@
             .btn-verify, .btn-confirm {
                 width: 100%;
                 text-align: center;
+            }
+            .notice p {
+                font-size: 11px;
+            }
+            .btn-submit {
+                font-size: 14px;
+                padding: 14px;
+            }
+            .divider {
+                margin: 24px 0;
+            }
+            .success-screen {
+                padding: 48px 16px;
+            }
+            .success-screen h2 {
+                font-size: 22px;
+            }
+            .success-screen p {
+                font-size: 13px;
+            }
+            .success-screen .check-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+            }
+            .toast {
+                font-size: 12px;
+                padding: 12px 18px;
             }
         }
     </style>
@@ -546,12 +663,12 @@
                         <div class="stat-label">멤버 상한</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number">명함+LinkedIn</div>
-                        <div class="stat-label">이중 인증</div>
+                        <div class="stat-number">명함+LinkedIn+메일</div>
+                        <div class="stat-label">삼중 인증</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number">비공개</div>
-                        <div class="stat-label">완전 클로즈드</div>
+                        <div class="stat-number">Private</div>
+                        <div class="stat-label">폐쇄형 커뮤니티</div>
                     </div>
                 </div>
             </div>
